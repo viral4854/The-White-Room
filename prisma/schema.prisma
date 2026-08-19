@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  username  String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  progress  Progress?
+}
+
+model Progress {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  currentPhase Int      @default(1)
+  
+  days         Day[]
+}
+
+model Day {
+  id         String   @id @default(cuid())
+  progressId String
+  progress   Progress @relation(fields: [progressId], references: [id], onDelete: Cascade)
+  
+  dayNumber  Int
+  locked     Boolean  @default(false)
+  
+  tasks      Task[]
+
+  @@unique([progressId, dayNumber])
+}
+
+model Task {
+  id        String  @id @default(cuid())
+  dayId     String
+  day       Day     @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  
+  title     String
+  completed Boolean @default(false)
+  score     Int?
+  evalType  String  @default("SCORE")
+  targetTime Int?
+  actualDrifts Int?
+}
