@@ -130,7 +130,7 @@ export async function initializePhaseTwo(progressId: string) {
     const dayNumber = 14 + i;
     
     // Detox tasks (same for all 7 days)
-    const tasks = [
+    const tasks: { title: string; evalType: string; targetTime?: number }[] = [
       { title: "No Phone", evalType: "CHECKLIST" },
       { title: "No Social Media", evalType: "CHECKLIST" },
       { title: "No Games", evalType: "CHECKLIST" },
