@@ -20,7 +20,7 @@ export default async function DayPage({ params }: { params: Promise<{ num: strin
     include: { tasks: true, progress: true }
   });
 
-  if (!day || day.progress.userId !== session.user.id || day.locked) {
+  if (!day || day.progress.userId !== session.user.id) {
     redirect(`/phase/${phaseNum}`);
   }
 

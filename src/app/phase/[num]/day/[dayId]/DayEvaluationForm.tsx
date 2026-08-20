@@ -17,7 +17,17 @@ export default function DayEvaluationForm({
   progressId: string, 
   phaseNum: number 
 }) {
-  const [scores, setScores] = useState<Record<string, { score: number, drifts?: number }>>({});
+  const [scores, setScores] = useState<Record<string, { score: number, drifts?: number }>>(() => {
+    const init: Record<string, { score: number, drifts?: number }> = {};
+    tasks.forEach(t => {
+      if (t.score !== null) {
+        // We only care about the UI visual state here. The score in DB is penalized.
+        // For CHECKLIST and SCORE, t.score is the exact value they got.
+        init[t.id] = { score: t.score, drifts: t.score !== null ? undefined : undefined }; 
+      }
+    });
+    return init;
+  });
   const [isPending, startTransition] = useTransition();
   const [activeTimerTask, setActiveTimerTask] = useState<Task | null>(null);
 

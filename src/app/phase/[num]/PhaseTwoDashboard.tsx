@@ -73,26 +73,28 @@ export default function PhaseTwoDashboard({ days, progressId, phaseNum }: { days
             <span>DAY {currentDay?.dayNumber.toString().padStart(3, '0')}</span>
           </h2>
           
-          <table className="clinical-table mb-6">
-            <thead>
-              <tr>
-                <th className="w-1/2">Protocol</th>
-                <th>Type</th>
-                <th className="text-right">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {currentDay?.tasks.map(task => (
-                <tr key={task.id}>
-                  <td className="font-bold">{task.title}</td>
-                  <td className="text-xs tracking-widest text-gray-500 font-bold">{task.evalType}</td>
-                  <td className={`text-right font-bold ${task.completed ? 'text-black' : 'text-gray-400'}`}>
-                    {task.completed ? "COMPLETED" : "PENDING EVALUATION"}
-                  </td>
+          <div className="overflow-x-auto mb-6">
+            <table className="clinical-table w-full min-w-[400px]">
+              <thead>
+                <tr>
+                  <th className="w-1/2">Protocol</th>
+                  <th>Type</th>
+                  <th className="text-right">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {currentDay?.tasks.map(task => (
+                  <tr key={task.id}>
+                    <td className="font-bold">{task.title}</td>
+                    <td className="text-xs tracking-widest text-gray-500 font-bold">{task.evalType}</td>
+                    <td className={`text-right font-bold ${task.completed ? 'text-black' : 'text-gray-400'}`}>
+                      {task.completed ? "COMPLETED" : "PENDING EVALUATION"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div className="w-full flex justify-end">
             <Link 
@@ -148,14 +150,16 @@ export default function PhaseTwoDashboard({ days, progressId, phaseNum }: { days
             }
 
             return (
-              <div key={day.id} className={`border p-3 flex flex-col justify-between h-24 transition-colors ${bgClass} ${textClass}`}>
-                <div className="text-xs tracking-widest uppercase">
-                  D{(idx + 1).toString().padStart(2, '0')}
+              <Link href={`/phase/${phaseNum}/day/${day.id}`} key={day.id}>
+                <div className={`border p-3 flex flex-col justify-between h-24 transition-colors hover:brightness-90 ${bgClass} ${textClass}`}>
+                  <div className="text-xs tracking-widest uppercase">
+                    D{(idx + 1).toString().padStart(2, '0')}
+                  </div>
+                  <div className="text-right text-lg font-bold">
+                    {displayScore}
+                  </div>
                 </div>
-                <div className="text-right text-lg font-bold">
-                  {displayScore}
-                </div>
-              </div>
+              </Link>
             )
           })}
         </div>

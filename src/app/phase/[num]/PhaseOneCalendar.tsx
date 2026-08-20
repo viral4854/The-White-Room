@@ -53,22 +53,24 @@ export default function PhaseOneCalendar({ days, phaseNum }: { days: Day[], phas
             <span>DAY {currentDay?.dayNumber.toString().padStart(3, '0')}</span>
           </h2>
           
-          <table className="clinical-table mb-6">
-            <thead>
-              <tr>
-                <th className="w-1/2">Protocol</th>
-                <th className="text-right">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {currentDay?.tasks.map(task => (
-                <tr key={task.id}>
-                  <td className="font-bold">{task.title}</td>
-                  <td className="text-right font-bold text-gray-400">PENDING EVALUATION</td>
+          <div className="overflow-x-auto mb-6">
+            <table className="clinical-table w-full min-w-[300px]">
+              <thead>
+                <tr>
+                  <th className="w-1/2">Protocol</th>
+                  <th className="text-right">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {currentDay?.tasks.map(task => (
+                  <tr key={task.id}>
+                    <td className="font-bold">{task.title}</td>
+                    <td className="text-right font-bold text-gray-400">PENDING EVALUATION</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div className="w-full flex justify-end">
             <Link 
@@ -124,14 +126,16 @@ export default function PhaseOneCalendar({ days, phaseNum }: { days: Day[], phas
             }
 
             return (
-              <div key={day.id} className={`border p-3 flex flex-col justify-between h-24 transition-colors ${bgClass} ${textClass}`}>
-                <div className="text-xs tracking-widest uppercase">
-                  D{day.dayNumber.toString().padStart(2, '0')}
+              <Link href={`/phase/${phaseNum}/day/${day.id}`} key={day.id}>
+                <div className={`border p-3 flex flex-col justify-between h-24 transition-colors hover:brightness-90 ${bgClass} ${textClass}`}>
+                  <div className="text-xs tracking-widest uppercase">
+                    D{day.dayNumber.toString().padStart(2, '0')}
+                  </div>
+                  <div className="text-right text-lg font-bold">
+                    {displayScore}
+                  </div>
                 </div>
-                <div className="text-right text-lg font-bold">
-                  {displayScore}
-                </div>
-              </div>
+              </Link>
             )
           })}
         </div>

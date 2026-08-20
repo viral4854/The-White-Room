@@ -40,7 +40,7 @@ export default async function RegisterPage() {
                 tasks: {
                   create: [
                     { title: "Fixed Sleep and Wake" },
-                    { title: "Exercise" },
+                    { title: "No Phone During Work Focus Block", evalType: "SCORE" },
                     { title: "Deep Work (2 hrs)" },
                     { title: "No Negotiation" }
                   ]
