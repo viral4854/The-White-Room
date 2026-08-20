@@ -21,7 +21,16 @@ export default async function HomePage() {
   });
 
   if (!progress) {
-    return <div>SYSTEM ERROR: PROTOCOL NOT INITIALIZED.</div>;
+    return (
+      <div className="flex flex-col items-center justify-center h-screen gap-4">
+        <div className="font-bold tracking-widest uppercase">SYSTEM ERROR: PROTOCOL NOT INITIALIZED.</div>
+        <form action={async () => { "use server"; await signOut(); }}>
+          <button type="submit" className="p-2 border border-black hover:bg-black hover:text-white transition-colors text-xs font-bold tracking-widest uppercase">
+            Terminate Corrupted Session
+          </button>
+        </form>
+      </div>
+    );
   }
 
   // Calculate Adherence
